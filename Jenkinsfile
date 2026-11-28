@@ -57,7 +57,7 @@ pipeline {
                 reportName: 'Parabank Automation Extent Report',
                 keepAll: true,
                 alwaysLinkToLastBuild: true,
-                allowMissing: true
+                allowMissing: false
             ])
 
             // Preserve reports and execution artifacts
