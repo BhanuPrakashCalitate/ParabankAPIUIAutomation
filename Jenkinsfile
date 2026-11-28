@@ -39,6 +39,20 @@ pipeline {
             }
         }
 
+        stage('Validate TestNG Suite') {
+            steps {
+                sh '''
+                    echo "Checking TestNG suite..."
+
+                    ls -l src/test/e2e-suite.xml
+
+                    echo "Checking compiled test classes..."
+
+                    find build/classes/java/test -type f -name "*.class" | head -30
+                '''
+            }
+        }
+
         stage('E2E Automation') {
             steps {
                 sh './gradlew e2eTest'

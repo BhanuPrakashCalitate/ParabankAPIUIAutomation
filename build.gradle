@@ -74,21 +74,27 @@ tasks.withType(Copy).configureEach {
 }
 
 tasks.register('e2eTest', Test) {
+
+    // Explicitly configure test source directory
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    // Configure TestNG suite
     useTestNG {
         suites 'src/test/e2e-suite.xml'
     }
 
-    // Forward all -D system properties passed to Gradle (e.g., -Denv=local -Dui.url.local=...)
+    // Forward system properties
     systemProperties System.getProperties()
 
-    // Forward environment variables explicitly if needed
+    // Forward environment variables
     environment 'ENV', System.getenv('ENV') ?: 'local'
     environment 'BROWSER', System.getenv('BROWSER') ?: 'chrome'
     environment 'HEADLESS', System.getenv('HEADLESS') ?: 'false'
 
     testLogging {
         events 'passed', 'skipped', 'failed'
-        exceptionFormat  'full'
+        exceptionFormat 'full'
         showStandardStreams = true
     }
 }
