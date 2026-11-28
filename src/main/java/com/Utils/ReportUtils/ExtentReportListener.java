@@ -52,32 +52,11 @@ public class ExtentReportListener implements ITestListener, IReporter, ISuiteLis
 
     @Override
     public void onStart(ISuite suite){
-        LOGGER.info("========== EXTENT REPORT SUITE INITIALIZATION ==========");
-        LOGGER.info("Suite name: {}", suite.getName());
-
-        if (reports == null) {
-            synchronized (ExtentReportListener.class) {
-                if (reports == null) {
-
-                    File reportDir = new File(REPORT_LOCATION);
-
-                    LOGGER.info("Report directory: {}",
-                            reportDir.getAbsolutePath());
-
-                    boolean created = reportDir.mkdirs();
-
-                    LOGGER.info("Directory creation attempted: {}", created);
-                    LOGGER.info("Directory exists: {}", reportDir.exists());
-                    LOGGER.info("Directory writable: {}", reportDir.canWrite());
-
-                    File reportFile = new File(
-                            reportDir, "ExtentReports.html");
-
-                    reports = new ExtentReports(
-                            reportFile.getPath(), true);
-
-                    LOGGER.info("ExtentReports initialized at: {}",
-                            reportFile.getAbsolutePath());
+        if (reports == null){
+            synchronized (ExtentReportListener.class){
+                if (reports == null){
+                    new File(REPORT_LOCATION).mkdirs();
+                    reports = new ExtentReports(REPORT_LOCATION + "ExtentReports.html", true);
                 }
             }
         }

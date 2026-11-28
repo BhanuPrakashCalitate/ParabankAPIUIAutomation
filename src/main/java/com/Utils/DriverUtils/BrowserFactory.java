@@ -19,8 +19,7 @@ import java.time.Duration;
 
 public class BrowserFactory {
 
-    private static final Logger LOGGER =
-            LoggerFactory.getLogger(BrowserFactory.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(BrowserFactory.class);
 
     private static final Duration PAGE_LOAD_TIMEOUT =
             Duration.ofSeconds(30);

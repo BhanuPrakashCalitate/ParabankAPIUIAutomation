@@ -39,24 +39,6 @@ pipeline {
             }
         }
 
-        stage('Verify Browser Installation') {
-            steps {
-                sh '''
-                    echo "Checking browser installation..."
-
-                    which google-chrome || true
-                    which chromium || true
-                    which chromium-browser || true
-
-                    google-chrome --version || true
-                    chromium --version || true
-
-                    echo "Checking architecture..."
-                    uname -m
-                '''
-            }
-        }
-
         stage('E2E Automation') {
             steps {
                 sh './gradlew e2eTest'
