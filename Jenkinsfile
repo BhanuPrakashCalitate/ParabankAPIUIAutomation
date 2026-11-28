@@ -39,16 +39,20 @@ pipeline {
             }
         }
 
-        stage('Validate TestNG Suite') {
+        stage('Verify Browser Installation') {
             steps {
                 sh '''
-                    echo "Checking TestNG suite..."
+                    echo "Checking browser installation..."
 
-                    ls -l src/test/e2e-suite.xml
+                    which google-chrome || true
+                    which chromium || true
+                    which chromium-browser || true
 
-                    echo "Checking compiled test classes..."
+                    google-chrome --version || true
+                    chromium --version || true
 
-                    find build/classes/java/test -type f -name "*.class" | head -30
+                    echo "Checking architecture..."
+                    uname -m
                 '''
             }
         }
@@ -58,22 +62,6 @@ pipeline {
                 sh './gradlew e2eTest'
             }
         }
-
-        stage('Verify Extent Report') {
-            steps {
-                sh '''
-                    echo "Current workspace:"
-                    pwd
-
-                    echo "Searching for ExtentReport.html:"
-                    find . -type f -iname "*ExtentReport*.html" -print
-
-                    echo "Checking test-output directory:"
-                    ls -lah test-output/ || true
-                '''
-            }
-        }
-    }
 
     post {
         always {
