@@ -68,7 +68,7 @@ pipeline {
 
             publishHTML(target: [
                 reportDir: 'test-output/reports/test',
-                reportFiles: 'ExtentReport.html',
+                reportFiles: 'ExtentReports.html',
                 reportName: 'Parabank Automation Extent Report',
                 keepAll: true,
                 alwaysLinkToLastBuild: true,
