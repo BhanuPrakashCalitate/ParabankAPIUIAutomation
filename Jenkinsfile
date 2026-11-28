@@ -44,6 +44,21 @@ pipeline {
                 sh './gradlew e2eTest'
             }
         }
+
+        stage('Verify Extent Report') {
+            steps {
+                sh '''
+                    echo "Current workspace:"
+                    pwd
+
+                    echo "Searching for ExtentReport.html:"
+                    find . -type f -iname "*ExtentReport*.html" -print
+
+                    echo "Checking test-output directory:"
+                    ls -lah test-output/ || true
+                '''
+            }
+        }
     }
 
     post {
