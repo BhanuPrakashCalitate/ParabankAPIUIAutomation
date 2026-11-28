@@ -14,7 +14,7 @@ pipeline {
     stages {
 
         stage('Checkout') {
-            steps {r
+            steps {
                 checkout scm
             }
         }
