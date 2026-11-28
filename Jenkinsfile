@@ -62,6 +62,7 @@ pipeline {
                 sh './gradlew e2eTest'
             }
         }
+    }
 
     post {
         always {
